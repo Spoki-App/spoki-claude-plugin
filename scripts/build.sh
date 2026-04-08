@@ -4,7 +4,24 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PLUGIN_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 BIN_DIR="$PLUGIN_ROOT/bin"
-SOURCE_DIR="$PLUGIN_ROOT/../app"
+
+# Find Go source — check env var, then common checkout layouts
+if [ -n "$SPOKI_MCP_SOURCE" ]; then
+  SOURCE_DIR="$SPOKI_MCP_SOURCE"
+elif [ -d "$PLUGIN_ROOT/../spoki-mcp/app" ]; then
+  SOURCE_DIR="$PLUGIN_ROOT/../spoki-mcp/app"
+elif [ -d "$PLUGIN_ROOT/../app" ]; then
+  SOURCE_DIR="$PLUGIN_ROOT/../app"
+else
+  echo "Error: Cannot find Spoki MCP Go source code." >&2
+  echo "" >&2
+  echo "Set SPOKI_MCP_SOURCE to the app/ directory, or clone the source repo:" >&2
+  echo "  git clone git@github.com:Spoki-App/spoki-mcp.git" >&2
+  echo "  export SPOKI_MCP_SOURCE=/path/to/spoki-mcp/app" >&2
+  echo "" >&2
+  echo "Source: https://github.com/Spoki-App/spoki-mcp" >&2
+  exit 1
+fi
 
 # Detect platform
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
@@ -18,7 +35,7 @@ esac
 
 OUTPUT="$BIN_DIR/spoki-mcp"
 
-echo "Building spoki-mcp for $OS/$ARCH..."
+echo "Building spoki-mcp for $OS/$ARCH from $SOURCE_DIR..."
 
 if command -v go &> /dev/null; then
   cd "$SOURCE_DIR"
@@ -26,7 +43,7 @@ if command -v go &> /dev/null; then
   chmod +x "$OUTPUT"
   echo "Build complete: $OUTPUT"
 else
-  echo "Error: Go is not installed. Please install Go 1.23+ to build the Spoki MCP server."
-  echo "Visit: https://go.dev/dl/"
+  echo "Error: Go is not installed. Please install Go 1.23+ to build the Spoki MCP server." >&2
+  echo "Visit: https://go.dev/dl/" >&2
   exit 1
 fi
