@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "test -x \"${CLAUDE_PLUGIN_ROOT}/bin/spoki-mcp\" || (echo 'Building Spoki MCP binary...' && bash \"${CLAUDE_PLUGIN_ROOT}/scripts/build.sh\")"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "spoki",
+  "version": "1.0.0",
+  "description": "Spoki WhatsApp Business Platform - Send messages, manage contacts, create campaigns, build automations, and analyze reports directly from Claude",
+  "author": {
+    "name": "Spoki",
+    "email": "support@spoki.it"
+  },
+  "homepage": "https://spoki.it",
+  "repository": "https://github.com/spoki-app/spoki-mcp",
+  "license": "MIT",
+  "keywords": [
+    "whatsapp",
+    "messaging",
+    "campaigns",
+    "automation",
+    "crm",
+    "marketing",
+    "contacts",
+    "templates",
+    "tickets"
+  ],
+  "userConfig": {
+    "api_key": {
+      "description": "Your Spoki API key (find it in Spoki Settings > Developers > API Keys)",
+      "sensitive": true
+    }
+  },
+  "mcpServers": {
+    "spoki": {
+      "command": "bash",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/run.sh"],
+      "env": {
+        "SPOKI_API_KEY": "${user_config.api_key}",
+        "SPOKI_BASE_URL": "https://app.spoki.it"
+      }
+    }
+  }
+}
