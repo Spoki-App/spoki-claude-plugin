@@ -1,38 +1,20 @@
 ---
-description: Search, create, update, and manage contacts in Spoki
+description: Search, create, update, tag, and organize contacts in Spoki
 ---
 
-Help the user manage their Spoki contacts. Determine what they want to do:
+Help the user manage their Spoki contacts.
 
-## Available Actions
+| Task | Tools |
+|---|---|
+| Search | `get_contacts` by name or phone, `search_contacts_advanced` by tag, list, language, or custom field |
+| View | `get_contact` |
+| Create | `get_or_create_contact`, which never changes an existing contact |
+| Update | `update_contact` |
+| Block or unblock | `block_contact` |
+| Tags | `get_tags`, `create_tag`, `add_tags_to_contact`, `remove_tags_from_contact` |
+| Lists | `get_lists`, `create_list`, `create_list_from_filters`, `sync_contacts_to_list`, `remove_contacts_from_list` |
+| Custom fields | `get_custom_fields`, `create_custom_field`, `set_contact_field_value` |
 
-### Search contacts
-Use `list_contacts` with filters like `search`, `phone`, `email`, `first_name`, `last_name`, `tag`, `language`.
-
-### View contact details
-Use `get_contact` with the contact ID.
-
-### Create or sync a contact
-Use `sync_contact` with at minimum a `phone` number. Optional: `first_name`, `last_name`, `email`, `language`, `notes`.
-
-### Update a contact
-Use `update_contact` with the contact `id` and fields to update.
-
-### Delete a contact
-Use `delete_contact` with the contact `id`.
-
-### Manage tags
-- Use `list_tags` to see available tags
-- Use `create_tag` to create a new tag
-
-### Manage lists
-- Use `list_lists` to see available lists
-- Use `create_list` to create a new list
-- Use `sync_contacts_to_list` to add contacts to a list
-- Use `remove_contacts_from_list` to remove contacts
-
-### Manage custom fields
-- Use `list_custom_fields` to see available custom fields
-- Use `create_custom_field` to create a new custom field
-
-Always confirm actions before executing destructive operations (delete, remove).
+- Look up the id of a contact, tag, or list before you use it. Do not guess it.
+- Ask the user to confirm before you block a contact, remove contacts or tags, or change many contacts at once.
+- There is no tool to delete a contact. Send the user to the Spoki app.
