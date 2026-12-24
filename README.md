@@ -1,134 +1,57 @@
-# Spoki — Claude Plugin
+# Spoki plugin for Claude
 
-Connect your [Spoki](https://spoki.com) WhatsApp Business Platform to Claude. Send messages, manage contacts, launch campaigns, build automations, and track performance — all through natural conversation.
+Work with your [Spoki](https://spoki.com) WhatsApp Business account from Claude: contacts, lists, tags, templates, campaigns, automations, tickets, and reports.
 
-**59 tools** | **5 skills** | **2 agents** | **5 platforms**
+## Install
 
-## Installation
+1. In Claude Code, run `/plugin` and install `spoki` from the plugin directory.
+2. In [Spoki](https://app.spoki.com), open **Integrations > Spoki MCP > Request Api Key**.
+3. Paste the key when Claude asks for it. Treat it like a password: anyone who has it can use your Spoki account.
 
-### From Claude Marketplace
+To change the key later, run `/plugin` and open the settings of `spoki`.
 
-```
-/install spoki
-```
+## Examples
 
-### Manual Install
-
-```
-/plugin marketplace add Spoki-App/spoki-claude-plugin
-/plugin install spoki@spoki-marketplace
-```
-
-## Configuration
-
-The plugin requires a Spoki API key:
-
-1. Log into [Spoki](https://app.spoki.it)
-2. Go to **Settings** → **Developers** → **API Keys**
-3. Copy your API key
-
-Claude will prompt you for the key on first use.
+- "Which WhatsApp templates are approved?"
+- "Find the contacts tagged VIP and put them in a list."
+- "Schedule a campaign with the birthday template for my VIP list on Friday at 10."
+- "Build an automation that sends a welcome message and waits one day before a follow-up."
+- "How did last month's campaigns perform?"
 
 ## Skills
 
-| Skill | Command | What it does |
-|-------|---------|-------------|
-| **Send Message** | `/spoki:send-message` | Send WhatsApp messages — free text, templates, or internal notes |
-| **Create Campaign** | `/spoki:create-campaign` | Create and schedule WhatsApp marketing campaigns |
-| **Manage Contacts** | `/spoki:manage-contacts` | Search, create, sync, update, and delete contacts |
-| **Create Automation** | `/spoki:create-automation` | Build automation workflows with delays, messages, tags, and conditions |
-| **Analytics** | `/spoki:analytics` | View account reports, usage metrics, and campaign performance |
+| Skill | What it does |
+|---|---|
+| `/spoki:send-message` | Sends a text or a template to a contact, or adds an internal note |
+| `/spoki:create-campaign` | Creates and schedules a campaign |
+| `/spoki:manage-contacts` | Finds, creates, updates, and organizes contacts |
+| `/spoki:create-automation` | Builds an automation |
+| `/spoki:analytics` | Shows reports and results |
 
 ## Agents
 
 | Agent | What it does |
-|-------|-------------|
-| **WhatsApp Campaign Manager** | Plans multi-step campaigns — template selection, list segmentation, scheduling, performance analysis |
-| **Customer Support Setup** | Sets up ticket categories, statuses, automated responses, and escalation paths |
+|---|---|
+| `whatsapp-campaign-manager` | Plans a campaign from the goal to the results |
+| `customer-support-setup` | Reviews your support setup and automates common answers |
 
-## Example Usage
+## What the plugin connects to
 
-Just ask Claude naturally:
+The plugin runs no program on your computer. Claude connects to Spoki's MCP server at `https://mcp.spoki.com/v2/mcp` and sends your API key in the `X-Spoki-Api-Key` header. The data that you ask Claude to read or write goes through that server. See the [privacy policy](https://spoki.com/en/privacy-policy).
 
-- *"Send a WhatsApp message to +39123456789 saying their order is ready"*
-- *"Show me all my active automations and how they're performing"*
-- *"Create a marketing campaign with the birthday coupon template for my VIP list"*
-- *"Sync these 50 new leads into my contacts and tag them as 'Trade Show 2026'"*
-- *"Which templates are approved and ready to use?"*
-- *"Pull my account report — how many messages this month?"*
-- *"Set up a webhook to notify my CRM when a contact opts in"*
-- *"List all open support tickets"*
-
-## Available Tools (59)
-
-### Contacts (6)
-`list_contacts` · `get_contact` · `sync_contact` · `sync_contacts_bulk` · `update_contact` · `delete_contact`
-
-### Automations (7)
-`list_automations` · `get_automation` · `get_automation_steps` · `start_automation` · `update_automation` · `delete_automation` · `get_automation_analytics`
-
-### Campaigns (5)
-`list_campaigns` · `get_campaign` · `create_campaign` · `update_campaign` · `delete_campaign`
-
-### Templates (4)
-`list_templates` · `clone_template` · `submit_template` · `template_back_to_draft`
-
-### Lists (8)
-`list_lists` · `get_list` · `create_list` · `update_list` · `delete_list` · `sync_contacts_to_list` · `remove_contacts_from_list` · `remove_all_contacts_from_list`
-
-### Tags (5)
-`list_tags` · `get_tag` · `create_tag` · `update_tag` · `delete_tag`
-
-### Media (3)
-`list_media` · `get_media` · `delete_media`
-
-### Webhooks (5)
-`list_webhooks` · `get_webhook` · `create_webhook` · `update_webhook` · `delete_webhook`
-
-### Tickets (2+)
-`list_tickets` · `create_ticket` *(includes category and status management)*
-
-### Custom Fields (5)
-`list_custom_fields` · `get_custom_field` · `create_custom_field` · `update_custom_field` · `delete_custom_field`
-
-### Reports & Accounts (4)
-`list_reports` · `list_accounts` · `get_account_report` · `list_contact_lists`
-
-### Groups (4)
-`list_automation_groups` · `create_automation_group` · `list_template_groups` · `create_template_group`
-
-### Messages (1)
-`send_message`
-
-## Supported Platforms
-
-| Platform | Binary |
-|----------|--------|
-| macOS (Apple Silicon) | `spoki-mcp-darwin-arm64` |
-| macOS (Intel) | `spoki-mcp-darwin-amd64` |
-| Linux (x86_64) | `spoki-mcp-linux-amd64` |
-| Linux (ARM64) | `spoki-mcp-linux-arm64` |
-| Windows (x86_64) | `spoki-mcp-windows-amd64.exe` |
+The tools come from the server, so the list depends on your account. For example, WhatsApp tools need a WhatsApp channel, and ticket tools need tickets enabled.
 
 ## Troubleshooting
 
-### "No binary found for OS/ARCH"
-Your platform may not have a pre-built binary. Install [Go 1.23+](https://go.dev/dl/) and the plugin will auto-build from source via the `scripts/build.sh` fallback.
+- **`invalid_api_key`, or `Incompatible auth server` in Claude Code**: the key is missing, wrong, or revoked. Request another key in Spoki and update the plugin settings.
+- **`No bearer access token was provided`**: no key reached the server. Set the key in the plugin settings.
+- **A tool is missing**: check that the feature or channel is active on your account.
 
-### "Authentication credentials were not provided"
-Your API key is invalid or expired. Generate a new one at [app.spoki.it](https://app.spoki.it) → Settings → Developers → API Keys.
+For more help, read the [Spoki MCP guide](https://support.spoki.com/en/docs/integrations/mcp-and-ai-assistants/get-started-with-spoki-mcp/) or write to support@spoki.com.
 
-### Plugin not responding
-1. Check your internet connection
-2. Verify `https://app.spoki.it` is reachable
-3. Reinstall the plugin: `/plugin uninstall spoki` then `/plugin install spoki`
+## Release a version
 
-## Links
-
-- **Spoki Platform**: [spoki.com](https://spoki.com)
-- **Spoki App**: [app.spoki.it](https://app.spoki.it)
-- **Source Code**: [Spoki-App/spoki-mcp](https://github.com/Spoki-App/spoki-mcp) (Go MCP server)
-- **Support**: support@spoki.it
+Raise `version` in `.claude-plugin/plugin.json` with every release. Before you merge, run `claude plugin validate .`.
 
 ## License
 

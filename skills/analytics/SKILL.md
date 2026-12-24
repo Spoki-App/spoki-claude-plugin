@@ -2,37 +2,17 @@
 description: View Spoki analytics, reports, and account metrics
 ---
 
-Help the user understand their Spoki account performance and analytics.
+Help the user understand the results of their Spoki account.
 
-## Available Data
+| Question | Tool |
+|---|---|
+| Messages, conversations, and spend for a period | `get_message_reports` |
+| Campaign results: sent, delivered, read, failed | `get_campaign_performance` |
+| Number of contacts, by list and tag | `get_contact_stats` |
+| Total and active automations | `get_automation_stats` |
+| Tickets for a period, by category or owner | `get_ticket_reports` |
+| Credit, plan, and WhatsApp status | `get_account_details` |
 
-### Account Reports
-Use `get_account_report` with `account_id` to view current usage metrics including:
-- Message counts (sent, delivered, read)
-- Credit balance
-- Active conversations
-
-### Usage Reports
-Use `list_reports` to see historical usage reports with filtering:
-- `granularity`: "Day", "Month", or "Year"
-- `start_date` / `end_date`: for date range filtering
-- `ordering`: sort by period or ID
-
-### Automation Analytics
-Use `get_automation_analytics` with an automation `id` to see:
-- Contacts who entered the automation
-- Completion rates
-- Step-by-step performance
-
-### Campaign Overview
-Use `list_campaigns` to see all campaigns and their statuses.
-
-### Contact Stats
-Use `list_contacts` with various filters to analyze contact data.
-
-## Approach
-
-1. Ask what metrics the user is interested in
-2. Fetch the relevant data using the appropriate tools
-3. Present the data in a clear, summarized format
-4. Offer insights and suggestions based on the numbers
+1. Ask which results and which period, if the user did not say.
+2. Get the data and show it in a short table.
+3. Point out what stands out. Do not estimate numbers that Spoki does not return.

@@ -1,33 +1,15 @@
 ---
-description: Send a WhatsApp message to a contact via Spoki
+description: Send a WhatsApp message to a contact, or add an internal note, via Spoki
 ---
 
 Help the user send a WhatsApp message through their Spoki account.
 
-## Steps
+1. **Find the contact.** Use `get_contacts` with `search` to find it by name or phone. If the user gives a new phone number, use `get_or_create_contact` with the country code, such as +39.
+2. **Choose the type of message.**
+   - **Text**: `send_text_message` with `contact_id` and `text`. WhatsApp accepts it only within 24 hours of the contact's last message.
+   - **Template**: `send_template_message` with `contact_id`, `template_id`, and `variables`. Use it outside the 24-hour window. Find a template with `get_templates` and `approved_only`, then read it with `get_template` to see its variables.
+   - **Internal note**: `add_note` with `contact_id` and `text`. Only operators see it.
+3. **Confirm.** Show the recipient and the exact text, and wait for the user's approval. You cannot take back a sent message.
+4. **Report the result**, including any error from Spoki.
 
-1. Ask what type of message they want to send:
-   - **Free text message**: A custom text message
-   - **Template message**: A pre-approved WhatsApp template
-   - **Note**: An internal note on the contact's conversation
-
-2. For **template messages**:
-   - Use `list_templates` to show available templates
-   - Ask which template to use
-   - If the template has variables/custom fields, ask for values
-
-3. For **free text messages**:
-   - Ask for the message text
-
-4. Get the recipient:
-   - Ask for the phone number (with country code, e.g., +39...)
-   - Or use `list_contacts` to search for an existing contact
-
-5. Send the message using `send_message` with the appropriate parameters:
-   - `phone`: recipient phone number
-   - `type`: "Message", "Template", or "Note"
-   - `text`: message text (for free messages)
-   - `template_id`: template ID (for template messages)
-   - `content_type`: "Text"
-
-6. Confirm the message was sent successfully.
+To send from a specific number, find its `channel_id` with `get_account_channels`.

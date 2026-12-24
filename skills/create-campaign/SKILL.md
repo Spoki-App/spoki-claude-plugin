@@ -2,27 +2,11 @@
 description: Create and schedule a WhatsApp marketing campaign via Spoki
 ---
 
-Guide the user through creating a WhatsApp marketing campaign in Spoki.
+Help the user create a WhatsApp campaign in Spoki.
 
-## Steps
-
-1. **Choose a template**: Use `list_templates` to show available approved templates. The user must select one since WhatsApp campaigns require approved templates.
-
-2. **Select recipients**: Ask how to target contacts:
-   - Use `list_lists` to show existing contact lists
-   - Or use `list_contacts` to find specific contacts
-   - Ask user to select one or more lists
-
-3. **Configure campaign details**:
-   - Campaign name
-   - Scheduled send time (or send immediately)
-
-4. **Create the campaign** using `create_campaign` with:
-   - `name`: campaign name
-   - `template_id`: selected template ID
-   - `list_ids`: selected list IDs (as JSON array string)
-   - `scheduled_at`: ISO 8601 datetime (optional, for scheduled sends)
-
-5. **Review**: Show the campaign summary including template name, recipient count, and scheduled time.
-
-6. Confirm the campaign was created and remind the user they can check campaign status later using `list_campaigns`.
+1. **Choose a template.** Campaigns need an approved template. List them with `get_templates` and `approved_only`, and show the full text with `get_template`.
+2. **Choose the recipients.** Show the lists with `get_lists`. To build a list, preview the contacts with `search_contacts_advanced`, then use `create_list_from_filters`.
+3. **Choose the name and the send time.** Use the time zone from `get_account_info`. `get_upcoming_events` shows holidays and events to plan around.
+4. **Confirm.** Show the template text, the lists with their number of contacts, and the send time. Say that messages use credit. Wait for the user's approval.
+5. **Create it** with `create_campaign`: `name`, `template_id`, `lists`, `scheduled_datetime`, and `status`. Pass `status` as `scheduled` to schedule it. Without it, Spoki saves a draft that is not sent. Include the UTC offset in the time, such as `2027-06-01T10:00:00+02:00`.
+6. **Check it** with `get_campaign`: compare the status and the send time with the plan. Later, `get_campaign_performance` shows the messages sent, delivered, read, and failed.
